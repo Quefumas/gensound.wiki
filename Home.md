@@ -4,7 +4,7 @@ I'll try using this wiki to list potential features, and for discussion (with my
 
 
 ### Future Features/fixes:
-* [Fades](../fades)
+* [Fades](fades)
 * [Improved playback interface](../playback_issues)
 * Unite `Signal` and `Curve`
 * [Phase/duration inference](../inference)
