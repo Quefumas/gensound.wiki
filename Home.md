@@ -14,6 +14,7 @@ I'll try using this wiki to list potential features, and for discussion (with my
 * Expand [shorthand pitch notation](../shorthand_frequency) to support chords and/or melodies
 * Make `Curve` more robust
 * Check up on what happens when transforms extend affected signals, especially in conjunction with assignment to slice
+* Compute signal duration?
 * SweepSine Signal?
 * Full fledged EQ
 * Compressor
