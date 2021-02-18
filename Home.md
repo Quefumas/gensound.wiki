@@ -2,6 +2,7 @@ Welcome to the gensound wiki!
 
 I'll try using this wiki to list potential features, and for discussion (with myself most likely) about the best ways to implement these.
 
+The [Readme](https://github.com/Quefumas/gensound) should be a pretty good starting point for users, though it still does not cover some more advanced features (TODO here). This wiki will also serve as a reference for existing features, as well as listing various potential features for the future, and associated implementation brainstorms.
 
 ### Future Features/fixes:
 * [Fades](fades)
