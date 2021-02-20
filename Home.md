@@ -6,8 +6,7 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 
 
 ### Advanced topics:
-* [How to create your own Signals](Creating_Signals)
-
+* [How to create your own Signals](Creating-Signals)
 * [How to create your own Transform](Creating_Transforms)
 
 ### Future Features/fixes:
