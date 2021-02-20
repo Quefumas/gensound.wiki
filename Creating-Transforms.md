@@ -42,7 +42,8 @@ from gensound import transform # lowercase, not Transform!
 def BasicDelay(sig, delay): # function accepts and returns signal, just as before
   return sig + 0.5*sig*Shift(delay)
 
-s = WAV(kushaura)*BasicDelay(1e3) # BasicDelay is called here without its first argument, and treated like any other Transform
+s = WAV(kushaura)*BasicDelay(1e3)
+# BasicDelay is called here without its first argument, and treated like any other Transform
 s.play()
 ```
 
@@ -66,10 +67,10 @@ though it requires some familiarity with the [Audio class](Audio-class), which i
 Briefly explained, `Audio` is a wrapper for an instance of `numpy.ndarray` (`audio` property), having shape `(num_channels, num_samples)`, and provides additional functions.
 
 
-Two functions need to be overridden: `__init__` and `realise`. The former typically saves arguments to instance variables, and the second performs the audio manipulation.
+Two functions need to be overridden: `__init__` and `realise`. The former typically saves arguments to instance variables, and the second performs the audio manipulation directly on the given argument (no return value).
 As an example, take a simplified version of the `Downsample` transform:
 ```python
-class Downsample(Transform):
+class Downsample_example(Transform):
     """ Make every nth sample override the next (n-1) samples.
     For example, if n = 4, samples 1, 2, 3 will all be set to sample 0,
     then samples 5, 6, 7 will be set to sample 4, etc.
@@ -80,12 +81,11 @@ class Downsample(Transform):
         self.n = n # save to instance
     
     def realise(self, audio):
-        l = audio.audio.shape[1] #- self.phase
+        l = audio.length - audio.length % self.n
+        # ignore last samples if number of samples is not divisible by n
         
-        for i in range(1, self.factor):
-            less = 0 != (l % self.factor) <= i
-            audio.audio[:,i::self.factor] = audio.audio[:,0:l + (-self.factor if less else 0):self.factor]
-            #audio.audio[:,i::self.factor] = audio.audio[:,self.phase:l + (-self.factor if less else 0):self.factor]
+        for i in range(1, self.n):
+            audio.audio[:,i::self.n] = audio.audio[:,0:l:self.n] # override samples at location (n*k+i)
 
 ```
 
