@@ -59,8 +59,12 @@ If using `Pan`, the [pan law](https://en.wikipedia.org/wiki/Pan_law) can be chan
 Pan.panLaw = -4.5 # default is -3; most setups required between -3 and -6
 ```
 
-
-
+# Multichannel Panning
+Override the `scheme` argument of `Pan` to customize the panning behaviour, or expand it to include more channels.
+It can be given any function returning a tuple/list of dB values according to the desired number of output channels.
+This function is then fed with the first argument of `Pan`, which may also be parametric (`Curve`).
+It can also be designed to receive more than one argument, thus allowing the panning behaviour to be multidimensional (for example, instead of one-dimensional L-R panning, one could place the audience in a rectangular room surrounded by multiple speakers, in which case it would make more sense to represent Panning locations as 2-dimensional `(x,y)` coordinates). More on this later.
+> TODO This is already possible but not well-documented
 
 
 
