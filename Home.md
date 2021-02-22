@@ -5,9 +5,10 @@ I'll try using this wiki to list potential features, and for discussion (with my
 The [Readme](https://github.com/Quefumas/gensound) should be a pretty good starting point for users, though it still does not cover some more advanced features (TODO here). Also check out the [reference](https://github.com/Quefumas/gensound/blob/master/REFERENCE.md) and [some technical information](https://github.com/Quefumas/gensound/blob/master/TECHNICAL.md) (relevant for developers). This wiki will also serve as a reference for existing features, as well as listing various potential features for the future, and associated implementation brainstorms.
 
 
-### Advanced topics:
+### Specicialized topics:
 * [How to create your own Signals](Creating-Signals)
-* [How to create your own Transform](Creating_Transforms)
+* [How to create your own Transform](Creating-Transforms)
+* [Handling channels and panning](Channels-and-panning)
 
 ### Future Features/fixes:
 * [Fades](fades)
