@@ -1,13 +1,13 @@
 
 
-### Aliasing an existing signal
+# Aliasing an existing signal
 Mostly useful to try out different oscillators which are reused in many places.
 ```python
 MySignal = Triangle
 MySignal("A4", 1e3).play()
 ```
 
-### Using a function
+# Using a function
 
 This method is simple and flexible, and does not require understanding how Gensound is built - any user can do it.
 See the following examples:
@@ -25,7 +25,7 @@ s.play()
 ```
 > TODO consider how this interacts with future feature shorthand melodic notation
 
-### Subclassing Signal
+# Subclassing Signal
 
 When you need to create the signal "by hand", it is easy to subclass Signal.
 This involves overriding `__init__`, which mostly just saves instance variables, and `generate`, which returns the actual signal as `numpy.ndarray`.
