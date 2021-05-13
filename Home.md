@@ -31,4 +31,5 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 * Functions for analysis (DC, rms, FFT etc.)
 * Pitch Shift
 * Pitch-preserving stretch
+* config reference pitch (to be other than 440Hz)
 
