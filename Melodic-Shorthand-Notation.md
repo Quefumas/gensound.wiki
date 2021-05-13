@@ -1,4 +1,4 @@
-Experimental feature in Gensound 0.3. If you plan to make heavy use of it, make sure to keep up with changes in the future, as it's possible that the syntax will change.
+> Experimental feature in Gensound 0.3. If you plan to make heavy use of it, make sure to keep up with changes in the future, as it's possible that the syntax will change. Also, it is possible that similar features with alternative or configurable behaviours be added in the future.
 
 This feature allows the user to type an entire melody as input for an oscillator signal (`Sine, Triangle, Square, Sawtooth`).
 This is much easier than manually creating a new signal for each combination of pitch + duration,
@@ -38,7 +38,7 @@ Triangle("C3 G' C, G' C, G'", duration=0.5e3)
 
 Since the interval C-G is a fifth, Gensound would infer G2 for the second note; the apostrophe indicates we wish to jump to the higher G (G3) instead. Then, when going back down to C, we need to add a comma, since the closest C is the one above.
 
-## Rhythm
+## Adding rhythm
 Use `r` to indicate a rest:
 ```python
 Triangle("D3 A' D r D, A' D r", duration=0.5e3) # the rests receive the same duration as the notes
@@ -50,9 +50,37 @@ When the number of beats is not explicitly indicated, Gensound uses the same val
 Triangle("r C5=0.5 B C=1 G Ab C=0.5 B C=1 D G, C=0.5 B C=1 D F,=0.5 G Ab=2 G=0.5 F Eb=2", duration=0.5e3)
 ```
 
+## Example
+
+Here is a setting of a 4-part chorale, along with pauses for fermatas.
+Due to the rhythmic pattern of alternating half and quarter notes, almost every note required explicit indication of duration.
+
+```python
+sig = Sine # Triangle? Square?
+
+beat = 0.5e3 # 120 bpm
+fermata = 0.1 # make fermatas in the melody slightly longer
+pause = 0.6 # and breathe for a moment before starting the next phrase
+
+S = sig(f"r D5 D=2 C#=1 B=2 A=1 D E=2 F#={2+fermata} r={pause} F#=1 F#=2 F#=1 E=2 F#=1 G F#=2 E={2+fermata} r={pause} "
+        f"D=1 E=2 F#=1 E=2 D=1 B C#=2 D={2+fermata} r={pause} A'=1 F#=2 D=1 E=2 G=1 F# E=2 D=3", beat)
+A = sig(f"r A4 B=2 A=1 G=2 F#=1 F# B A A={2+fermata} r={pause} C#=1 B=2 B=1 B A A A D A A={2+fermata} r={pause} "
+        f"B=1 A=2 A=1 B A=0.5 G F#=1 B B A# B={2+fermata} r={pause} A=1 A=2 B=1 A=2 A=1 A B A A=3", beat)
+T = sig(f"r F#4 F#=2 F#=1 D=2 D=1 D D C# D={2+fermata} r={pause} C#=1 D=2 D=1 D C# D E A, D C#={2+fermata} r={pause} "
+        f"F#=1 E=2 D=1 D C# D D G F# F#={2+fermata} r={pause} E=1 F#=2 F#=1 E=2 C#=1 A B C# D=3", beat)
+B = sig(f"r D3 B D F# G B D B G A D,={2+fermata} r={pause} A#'=1 B=2 A=1 G# A F# C# D F# A={2+fermata} r={pause} "
+        f"B=1 C#=2 D=1 G, A B G E F# B,={2+fermata} r={pause} C#'=1 D C# B C# B A D G, A D,=3", beat)
+
+chorale = S*Pan(25) + B*Pan(-25) + T*Pan(80) + A*Pan(-80) # position the voices in the stereo field
+chorale.play() # can you spot the parallel octaves?
+```
+
+
 
 ***
 
-
 > TODO repeat feature using `.` (why do we need it actually? due to phase inference the two signals will merge. or maybe you can use it to save specifying durations?)
+
 > TODO maybe use `-` for rests?
+
+> TODO consider allowing `|` as a token which will be ignored by the parses but could help partitioning the melody when typing it in
