@@ -1,4 +1,4 @@
-This page is currently archived; the implementation we are currently experimenting with is detailed [Here](Melodic-Shorthand-Notation).
+This page is currently archived; the implementation we are currently experimenting with is described [Here](Melodic-Shorthand-Notation).
 
 
 Instead of calling `Triangle(frequency=440)` we can use `frequency="A4"` instead.
