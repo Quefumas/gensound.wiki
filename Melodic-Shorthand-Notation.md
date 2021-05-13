@@ -1,4 +1,4 @@
-Experimental feature in Gensound 0.3.
+Experimental feature in Gensound 0.3. If you plan to make heavy use of it, make sure to keep up with changes in the future, as it's possible that the syntax will change.
 
 This feature allows the user to type an entire melody as input for an oscillator signal (`Sine, Triangle, Square, Sawtooth`).
 This is much easier than manually creating a new signal for each combination of pitch + duration,
