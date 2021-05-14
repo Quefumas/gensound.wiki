@@ -22,7 +22,7 @@ Also code samples for transforms we may wish to implement.
 * https://github.com/WarrenWeckesser/wavio
 * https://github.com/hamiltron/py-simple-audio
 * Comparison and list of various options: https://nbviewer.jupyter.org/github/mgeier/python-audio/blob/master/audio-files/index.ipynb
-
+* https://docs.python.org/3/library/audioop.html Part of standard library
 
 
 ## Specific details about file format implementation:
