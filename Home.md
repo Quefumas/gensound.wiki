@@ -7,6 +7,7 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 ### Core topics:
 * [Syntax Reference](Syntax-Reference)
 * [Signals Guide](Signals-Guide)
+* [I/O Guide](IO-Guide)
 * [Transforms Guide](Transforms-Guide)
 
 ### Specialized topics:
@@ -18,7 +19,7 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 ### Future Features/fixes:
 * [Fades](fades)
 * [Improved playback interface](playback_issues)
-* Unite `Signal` and `Curve`
+* Merge `Signal` and `Curve`
 * [Phase/duration inference](inference)
 * `Curve*Signal` for changing amplitude
 * File format support
