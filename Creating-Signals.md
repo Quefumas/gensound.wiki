@@ -44,6 +44,7 @@ class MySignal(Signal):
     ...
 ```
 
+# Subclassing `Oscillator`
 If the new signal behaves like an oscillator - that is, it is identified by a single main frequency - it is recommended to subclass `Oscillator` instead.
 This is both shorter and will likely carry other benefits (like phase inference). All that is needed is defining a single class member, and the rest is taken care of:
 
