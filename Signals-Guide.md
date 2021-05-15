@@ -16,9 +16,17 @@ They all have the same arguments:
 
 Typically, only the first two arguments are needed, though these have default values (`220 Hz` and `5e3`), mainly for speedy testing.
 
-The `phase` argument defaults to `None`, which activates [phase inference](Inference), a feature enabling seamless concatenation of `Oscillator`s, such that the ending phase of the first carries into the starting phase of the next. This is automatically activated any time two Oscillators are concatenated directly to one another (though the actual circumstances are slightly more involved), and this also happens whenever we generate a melodic sequence using the shorthand notation.
+
+> The `phase` argument defaults to `None`, which activates [phase inference](Inference), a feature enabling seamless concatenation of `Oscillator`s, such that the ending phase of the first carries into the starting phase of the next. This is automatically activated any time two Oscillators are concatenated directly to one another (though the actual circumstances are slightly more involved), and this also happens whenever we generate a melodic sequence using the shorthand notation.
 In the same situation, setting `phase` to a number (instead of `None`) will force each Signal in the sequence to start from the specified initial phase, regardless of the previous Signal.
 
 
+## Raw Audio
 
+`Raw, WAV`
 
+## Others
+
+`WhiteNoise, Step, Silence`
+
+> `Mix, Sequence` probably don't belong here; user shouldn't touch them.
