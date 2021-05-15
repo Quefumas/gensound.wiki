@@ -26,7 +26,7 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 * Add functioning Filters and EQs. This is challenging due to several reasons: 1. maths, 2. deciding on a good user interface (which filter designs should be included by default? how customizable should they be? how do we name the classes?), 3. efficiency of implementation, 4. enabling parametrization.
 * Extend parametrization to facilitate FM synthesis - we have all the necessary ingredients implemented, but currently this is only partially possible because they haven't all been linked together. This may require merging `Signal` with `Curve`.
 * Add and extend musical input methods.
-
+* Audio analysis and visualisation options.
 
 ### More specific future features/fixes:
 * [Fades](fades)
