@@ -6,6 +6,8 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 
 ### Core topics:
 * [Syntax Reference](Syntax-Reference)
+* [Signals Guide](Signals-Guide)
+* [Transforms Guide](Transforms-Guide)
 
 ### Specialized topics:
 * [Melodic Shorthand Notation](Melodic-Shorthand-Notation) - how to type melodies into Gensound
