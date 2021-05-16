@@ -23,7 +23,7 @@ Or in order to save the file using the new sample rate:
 WAV(test_wav).resample(32000).export("new_file.wav", sample_rate=32000)
 ```
 
-> Since WAV/Raw data is cached, calling `resample` once will affect all other objects contained the same WAV file. There will be definitely be an option to keep both the original as well as the resampled copies, we just haven't decided on how to expose it. In the meanwhile, one workaround is to load several unique copies of the original wave file, or use `Raw(WAV(filename).mixdown(original_sample_rate))` which effectively makes a unique copy in memory.
+> Since WAV/Raw data is cached, calling `resample` once will affect all other objects contained the same WAV file. We may choose to implement an option to keep both the original as well as the resampled copies, but if that bothers you, you're most likely looking for the Stretch transform instead. Either way, one workaround is to load several unique copies of the original wave file, and another one is using `Raw(WAV(filename).mixdown(original_sample_rate))` which effectively makes a unique copy in memory.
 
 > `resample` is a method of Raw, inherited by WAV. Note that it is not a Transform, for good reasons.
 If you thought about using it to stretch the audio while altering the pitch, you are probably looking for the Stretch transform, which works very much the same.
