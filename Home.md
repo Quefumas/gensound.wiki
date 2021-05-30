@@ -17,7 +17,7 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 * Cross-fades
 * [How to create your own Signals](Creating-Signals)
 * [How to create your own Transform](Creating-Transforms)
-
+* [Using Gensound as a synthesizer](Making-a-Synth)
 
 ## Future Development
 
