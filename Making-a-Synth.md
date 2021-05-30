@@ -6,12 +6,12 @@ If there's something you wish to add, or want to have sooner, feel free to open 
 
 > Some of the features here may be subject to changes in the near future, or may be not up to date.
 
-### Generating Melodies using Oscillators
+## Generating Melodies using Oscillators
 This is covered mostly in [Melodic Shorthand Notation](Melodic-Shorthand-Notation), and note that you may use any of `Sine, Triangle, Square, Sawtooth` with this feature.
 
 > Note that by default, an Oscillator signal will try to start from the phase where the previous (concatenated directly before it) Oscillator left off (_phase inference_). For more on this, refer to the [Signals guide](Signals-Guide).
 
-### Envelopes
+## Envelopes
 Use `ADSR` transform to apply [ADSR envelopes](https://en.wikipedia.org/wiki/Envelope_(music)) To `Signal` object:
 ```python
 from gensound.transforms import ADSR
@@ -35,11 +35,11 @@ Finally, the `hold` argument (accepting milliseconds) is also available. This in
 > Using this can raise an error if the total time required for attack, decay, hold and release exceeds the Signal's duration. This behaviour may change in the future.
 
 
-### Additive Synthesis
+## Additive Synthesis
 
 TODO
 
-### Detuning
+## Detuning
 
 There are numerous ways to achieve this. Here are some suggestions.
 ```python
@@ -71,7 +71,7 @@ detuned_array("F#4", duration=0.5e3, width=40, amount=30).play() # many
 To do so for a given frequency `f` in Hz (rather than a string), we can use `f*2**(cents/1200)` to get the detuned frequency and obtain similar results.
 
 
-### AM
+## AM
 
 Modulating amplitude with a Sine shape.
 
@@ -84,7 +84,7 @@ s *= Amplitude(SineCurve(frequency=3, depth=0.3, baseline=0.7, duration=10e3))
 s.play()
 ```
 
-### WIP: FM Synthesis
+## WIP: FM Synthesis
 
 This works but the interface is likely to change:
 
@@ -96,13 +96,13 @@ Sine(fm, 10e3).play()
 ```
 
 
-### WIP: Applying Transforms to all individual Signals in a sequence
+## WIP: Applying Transforms to all individual Signals in a sequence
 
 TODO
 
 
 
-### Future
+## Future
 * `ADSR` should perhaps implicitly extend underlying Signal object, overlapping into the next (this requires new internal logic)
 * Use any Signal to modulate
 * Filters
