@@ -5,4 +5,5 @@ Below is a growing list of supported features and plans for the future or works 
 If there's something you wish to add, or want to have sooner, feel free to open a thread in the [Discussions](https://github.com/Quefumas/gensound/discussions) page.
 
 
-## Generating Melodies using Oscillators
+### Generating Melodies using Oscillators
+This is covered mostly in [Melodic Shorthand Notation](Melodic-Shorthand-Notation)
