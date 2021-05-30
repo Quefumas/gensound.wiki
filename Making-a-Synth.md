@@ -4,6 +4,7 @@ Gensound already has a collection of features which enable simulating a synthesi
 Below is a collection of supported features and example constructions, as well as plans for the future or works in progress.
 If there's something you wish to add, or want to have sooner, feel free to open a thread in the [Discussions](https://github.com/Quefumas/gensound/discussions) page.
 
+> Some of the features here may be subject to changes in the near future, or may be not up to date.
 
 ### Generating Melodies using Oscillators
 This is covered mostly in [Melodic Shorthand Notation](Melodic-Shorthand-Notation), and note that you may use any of `Sine, Triangle, Square, Sawtooth` with this feature.
@@ -33,8 +34,10 @@ Finally, the `hold` argument (accepting milliseconds) is also available. This in
 
 > Using this can raise an error if the total time required for attack, decay, hold and release exceeds the Signal's duration. This behaviour may change in the future.
 
+
 ### Additive Synthesis
 
+TODO
 
 ### Detuning
 
@@ -52,18 +55,57 @@ def detuned(pitch, duration):
 detuned("D4", duration=0.5e3).play()
 ```
 
+We can make this into a variable-size array of signals:
+```python
+def detuned_array(pitch, duration, width, amount):
+  # amount = how many oscillators in the array
+  # width = the difference in cents between the highest and lowest oscillators in the array
+  all_cents = [i*width/amount - width/2 for i in range(amount)] # how much to detune each signal in the array
+  return gensound.mix([ Square(f"{pitch}{round(cents):+}", duration) for cents in all_cents ])
+
+detuned_array("D4", duration=0.5e3, width=0, amount=1).play() # just one
+detuned_array("E4", duration=0.5e3, width=10, amount=3).play() # three, across 10 cents
+detuned_array("F#4", duration=0.5e3, width=40, amount=30).play() # many
+```
+
+To do so for a given frequency `f` in Hz (rather than a string), we can use `f*2**(cents/1200)` to get the detuned frequency and obtain similar results.
 
 
+### AM
 
+Modulating amplitude with a Sine shape.
 
-### FM Synthesis
+```python
+from gensound.transforms import Amplitude
+from gensound.curve import SineCurve
 
+s = WAV(test_wav)[10e3:20e3]
+s *= Amplitude(SineCurve(frequency=3, depth=0.3, baseline=0.7, duration=10e3))
+s.play()
+```
+
+### WIP: FM Synthesis
+
+This works but the interface is likely to change:
+
+```python
+from gensound.curve import SineCurve
+
+fm = SineCurve(frequency=10, depth=1.01, baseline=330, duration=10e3)
+Sine(fm, 10e3).play()
+```
 
 
 ### WIP: Applying Transforms to all individual Signals in a sequence
 
+TODO
 
 
+
+### Future
+* `ADSR` should perhaps implicitly extend underlying Signal object, overlapping into the next (this requires new internal logic)
+* Use any Signal to modulate
+* Filters
 
 
 
