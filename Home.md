@@ -49,4 +49,4 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 * Pitch Shift
 * Pitch-preserving stretch
 * config reference pitch (to be other than 440Hz)
-
+* wavetables
