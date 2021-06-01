@@ -98,7 +98,14 @@ Sine(fm, 10e3).play()
 
 ## WIP: Applying Transforms to all individual Signals in a sequence
 
-TODO
+Applying `ADSR` to a sequence of notes, for example: `Sine('C3 Eb G Ab B,', 0.5e3)*ADSR(...)`, will affect the envelope of the entire resulting melody - the attack and decay will affect only the first note, and the release will only affect the last note.
+The only solution as it stands is to split the sequence and apply the transform to each note individually, which is very inconvenient.
+Since this is a very likely use case, I'm experimenting with several approaches:
+
+* Adding a new operator which is an alternative `apply` action, except that it applies the Transform to each individual Signal in the sequence. For example, `Sine('C3 Eb G Ab B,', 0.5e3)@ADSR(...)` will apply the envelope to each note in the sequence. This has an easy implementation, but I'm not sure how I feel about overloading this operator, since it will not make intuitive sense to most users. Perhaps that shouldn't be an issue since it's likely there's no immediately intuitive way to implement it in the first place, so either way the users will have to refer to the guide. We can also consider overloading some other operator for this operation, such as `&,^` or even `**`.
+* Implementing a new type similar to Sequence, for which this `apply` is the default. This has some issues, since it's not always visible which kind of Sequence is being handled at any moment.
+
+
 
 
 
