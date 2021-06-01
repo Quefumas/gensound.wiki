@@ -87,3 +87,5 @@ chorale.play() # can you spot the parallel octaves?
 > TODO maybe use `-` for rests?
 
 > TODO consider allowing `|` as a token which will be ignored by the parses but could help partitioning the melody when typing it in
+
+> TODO consider expanding using mods, e.g. `@transpose:-3` will transpose everything a minor third etc., there are many interesting ideas.
