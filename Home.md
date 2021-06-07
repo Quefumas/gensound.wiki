@@ -14,7 +14,6 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 * [Melodic Shorthand Notation](Melodic-Shorthand-Notation) - how to type melodies into Gensound
 * [Handling channels and panning](Channels-and-panning)
 * Parametrization
-* Cross-fades
 * [How to create your own Signals](Creating-Signals)
 * [How to create your own Transform](Creating-Transforms)
 * [Using Gensound as a synthesizer](Making-a-Synth)
