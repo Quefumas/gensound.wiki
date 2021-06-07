@@ -7,6 +7,8 @@ and both have the following keyword arguments:
 
 > Gensound signals are theoretical constructs that have no knowledge of the sample rate and byte width they are intended to have. Depending on whether we specify durations as milliseconds or number of samples, we may get very different results when exporting.
 
+> TODO how to convert Signal to raw sample stream
+
 ## Changing sample rate of Raw audio
 For a WAV or Raw Signal, use the `resample` method which recomputes the associated audio stream so it can be played using the desired sample rate without affecting pitch.
 
