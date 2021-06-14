@@ -1,13 +1,55 @@
-Every Signal has the methods `play` and `export` (only supports WAV).
-The latter has the positional argument `filename`,
-and both have the following keyword arguments:
+Here we summarize Gensound's input and output interfaces.
+The functions `play()` and `export()` below are the most computation-intensive functions in Gensound.
+This is since Gensound does not evaluate Signal instances immediately, but rather postpones all computation to the moment it is actually needed. 
+To force premature evaluation, refer to the [`Raw`](Signals-Guide#raw) class.
+
+## Signal Playback
+For playback, use the method `Signal.play()`. It has the following interface:
+
 * `sample_rate` - defaults to 44100. Valid values are `8000, 11025, 16000, 22050, 24000, 32000, 44100, 48000, 96000`. Note that a Signal object doesn't know/care what sample rate it is supposed to be played in, even when it was directly loaded from a Wave file, so you will have to be explicit about sample rates other than 44.1 kHz.
+
 * `byte_width` - defaults to 2 (16-bit). Supported values are `1,2,4` (TODO I think? there was something about floating points)
-* `max_amplitude` - defaults to 1. This means that regardless of the actual volume of the audio, amplitudes will always be shrunk/stretched to fit between -1 and 1. This behaviour isn't really desired and can cause unexpected results, but we're not sure what's the best way to deal with it yet. However, specifying `max_amplitude=None` will keep all amplitudes exactly as they are.
+
+* `max_amplitude` - defaults to `None`. This argument is used to adjust the output volume, has the following behaviour, which has been updated in version 0.4:
+
+  * If `max_amplitude` is a positive number, Gensound will shrink/stretch the amplitudes so that they peak (in absolute value) at exactly `max_amplitude`. Numbers greater than 1 are allowed, but will result in [clipping](https://en.wikipedia.org/wiki/Clipping_(audio)). Note that in this case, any gain or amplitude modification applied to the master Signal will have no effect.
+
+  * If `max_amplitude == 0`, Gensound will not perform any kind of amplitude adjustment.
+
+  * If `max_amplitude` is `None` (the default), Gensound will ensure the amplitudes fit within the range [-1,1], so as to avoid clipping. If there was no clipping in the first place, the audio will remain the same.
+
+
+## Export to File
+Use `Signal.export(filename)`. After the `filename` argument, the user may also specify the three argument available for `play`, as above.
+As of 0.4, Gensound supports exporting to WAV/AIFF/AIFC files.
 
 > Gensound signals are theoretical constructs that have no knowledge of the sample rate and byte width they are intended to have. Depending on whether we specify durations as milliseconds or number of samples, we may get very different results when exporting.
 
-> TODO how to convert Signal to raw sample stream
+
+## Signal to samples
+Sometimes we wish to evaluate the Signal without passing it to playback or saving as a file. One such case is to pass the data to another module.
+To obtain the amplitudes directly, use the following code:
+```python
+someSignal.realise(sample_rate).audio # this is an instance of numpy.ndarray
+```
+This retrieves a `numpy.ndarray` with `dtype=numpy.float64`, with shape `(num_channels, num_samples)`.
+
+
+## Signal to byte stream
+Another use case is when we want to obtain a properly encoded byte stream of the audio.
+This is similar the previous case, but with two crucial difference:
+* The samples are no longer 64-bit floats, and are instead converted to a specified encoding. Currently supported are unsigned 8-bit integers (when `byte_width` is 1), signed 16-bit integers (byte width 2), and 32-bit integers (byte width 4), with partial and upcoming support for other encodings. The default should be good enough for most cases; if it isn't, then you probably already know enough to find a solution.
+* The samples are _interleaved_ in memory. This means that the samples will be arranged chronologically, with simultaneous samples from the various channels grouped together (as opposed to writing all samples from the entire first channel; then from the second, etc.).
+
+Example:
+```python
+bytestream = someSignal.to_bytes() # available from 0.4
+```
+
+The `to_bytes` function may also receive the same arguments as for `play()`.
+
+## Loading From File
+Use the [`WAV`](Signals-Guide#wav) class to load audio from file.
 
 ## Changing sample rate of Raw audio
 For a WAV or Raw Signal, use the `resample` method which recomputes the associated audio stream so it can be played using the desired sample rate without affecting pitch.
