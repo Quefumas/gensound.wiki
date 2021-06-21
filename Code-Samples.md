@@ -22,3 +22,25 @@ s |= mix([Sine(f, step)*fades for f in ("G", "C5", "Eb5")])
 s[1] = s*Reverse()
 s.play()
 ```
+
+## 3-voice Loop
+```python
+
+from gensound import Square, Signal
+sig = Square # try Sine, Triangle or Sawtooth too
+
+t = 0.5e3 # beat duration
+
+v1 = sig("C3 Eb F G F Eb "*10, duration=t)
+v2 = sig("Eb4=3 Bb "*10, duration=t)
+v3 = sig("G4=2 A D, "*10, duration=t)
+
+s = Signal()
+s[0] = v2
+s[1] = v3
+s += 0.5*v1
+
+s.play()
+```
+
+
