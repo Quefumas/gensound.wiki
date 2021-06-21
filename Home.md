@@ -19,6 +19,9 @@ The [Readme](https://github.com/Quefumas/gensound) should be a pretty good start
 * [Using Gensound as a synthesizer](Making-a-Synth)
 * [Technical introduction](Technical-Guide) for developing Gensound itself
 
+
+Also, check out our [collection of random code samples](Code-Samples).
+
 ## Future Development
 
 ### Next Major Goals:
