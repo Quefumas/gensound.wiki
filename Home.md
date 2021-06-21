@@ -1,8 +1,8 @@
-Welcome to the Gensound wiki!
+**Welcome to Gensound!**
 
-I'll try using this wiki to list potential features, and for discussion (with myself most likely) about the best ways to implement these.
-
-The [Readme](https://github.com/Quefumas/gensound) should be a pretty good starting point for users. This wiki is planned to serve as both a tutorial and a reference, and will also indicate some future plans.
+This wiki is evolving to serve as both a tutorial and a reference, and will also point out some future plans.
+For new users, the [Readme](https://github.com/Quefumas/gensound) should be a good introduction, and if you want to learn more, with the guide below providing more detailed information.
+Also, check out [what's new in 0.4](Version-History).
 
 ### Core topics:
 * [Syntax Reference](Syntax-Reference)
