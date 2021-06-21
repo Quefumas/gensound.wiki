@@ -2,7 +2,7 @@ Welcome to the Gensound wiki!
 
 I'll try using this wiki to list potential features, and for discussion (with myself most likely) about the best ways to implement these.
 
-The [Readme](https://github.com/Quefumas/gensound) should be a pretty good starting point for users. Also check out the [reference](https://github.com/Quefumas/gensound/blob/master/REFERENCE.md). This wiki is planned to serve as both a tutorial and a reference, and will also indicate future plans.
+The [Readme](https://github.com/Quefumas/gensound) should be a pretty good starting point for users. This wiki is planned to serve as both a tutorial and a reference, and will also indicate some future plans.
 
 ### Core topics:
 * [Syntax Reference](Syntax-Reference)
