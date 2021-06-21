@@ -2,11 +2,29 @@
 
 See what's new in the latest version of Gensound.
 I try to maintain backward compatibility for the most part, but it's not always possible.
-I do my best to clearly indicate behaviour changes and incompatibilities so updating your code will be as hassle-free as possible.
+Non-minor behaviour changes and incompatibilities will be indicated, so updating your code should be relatively hassle-free as possible.
 Also, if you're interested in the plans for the next version, skip to the bottom.
 
-## 0.4
+## New in 0.4
 
+* Our first 'official' filters now available under `gensound.filters`, plus visualization of frequency response (pending on `matplotlib`). Check out the [filters](Filters) page for more.
+* `Fade` class starts gradual retirement from public eye, to be superseded by `FadeIn` and `FadeOut`. This is also Gensound's first community contribution! (Congratz and thanks @zivkaplan)
+* As part of the above, both fades now support two general kinds of curves, one of which may be tweaked (see [fades](Fade-Curves) page). In particular, the default fade curve has changed (also for `CrossFade`), and the previously used curve is no longer available as it was deemed unnecessary. Let us know if this is an issue for you (**compatibility**).
+* A new effect, `Vibrato`.
+* Output behaviour updated: the `max_amplitude` argument of `play()` and `export()` now behaves as described in the [I/O guide](IO-guide) (**compatibility**)
+* Resulting audio is now easily accessible in the form of array of floating-point samples or streamable bytes (see [I/O guide](IO-guide)).
+* `@` operator (?)
+* Support for reading/writing `AIFF/AIFC` files using builtin module `aifc`.
+* Fixed starting phase issues in `Triangle` and `Sawtooth`.
 
+For developers:
+* `Audio` instances can indexed directly - instead of modifying the `Audio.audio[..., ...]` property when overloading `Transform.realise`, it's now possible to use the shorter syntax `Audio[..., ...]`, which will delegate the indexing to the `Audio.audio` object. More importantly, this indexing supports reading samples in non-integer positions, which are interpolated automatically, making some effects (e.g. `Vibrato`) much easier to implement.
 
 ## Plans for 0.5
+* Making `simpleaudio` a 'soft' requirement.
+* Support for playback using `PyGame`, if installed.
+* Band-pass/band-stop/notch filters.
+* Optional support for filters available from `SciPy` (if installed)
+* Add various control tokens to the melodic shorthand notation.
+* Rudimentary visualization features, pending on `matplotlib` being installed.
+
