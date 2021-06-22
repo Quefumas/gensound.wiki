@@ -21,10 +21,10 @@ For developers:
 * `Audio` instances can indexed directly - instead of modifying the `Audio.audio[..., ...]` property when overloading `Transform.realise`, it's now possible to use the shorter syntax `Audio[..., ...]`, which will delegate the indexing to the `Audio.audio` object. More importantly, this indexing supports reading samples in non-integer positions, which are interpolated automatically, making some effects (e.g. `Vibrato`) much easier to implement.
 
 ## Plans for 0.5
+* Some more fade curves
 * Making `simpleaudio` a 'soft' requirement.
 * Support for playback using `PyGame`, if installed.
 * Band-pass/band-stop/notch filters.
 * Optional support for filters available from `SciPy` (if installed)
 * Add various control tokens to the melodic shorthand notation.
 * Rudimentary visualization features, pending on `matplotlib` being installed.
-
