@@ -13,7 +13,6 @@ Also, if you're interested in the plans for the next version, skip to the bottom
 * A new effect, `Vibrato`.
 * Output behaviour updated: the `max_amplitude` argument of `play()` and `export()` now behaves as described in the [I/O guide](IO-guide) (**compatibility**)
 * Resulting audio is now easily accessible in the form of array of floating-point samples or streamable bytes (see [I/O guide](IO-guide)).
-* `@` operator (?)
 * Support for reading/writing `AIFF/AIFC` files using builtin module `aifc`.
 * Fixed starting phase issues in `Triangle` and `Sawtooth`.
 
