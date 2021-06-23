@@ -1,6 +1,23 @@
 This is a collection of Transforms available under `gensound.effects` and which provide various effects, whereas the [Transforms Guide](Transforms-Guide) is dedicated to the most essential Transforms.
 
 
+## `Downsample`
+
+This effect makes every nth sample override the following (n-1) samples.
+This changes the frequency content of the audio and creates a nice effect somewhat reminiscent of 8-bit music.
+It accepts the argument `factor`, equivalent to `n` in the description above.
+For example, if `factor=4`, it means that samples 1,2 and 3 will be set to be the same as sample 0; samples 5, 6 and 7 will be set to be the same as sample 4; etc.
+
+```python
+from gensound import test_wav, WAV
+from gensound.effects import Downsample
+
+w = WAV(test_wav)*Downsample(factor=4)
+w.play() # sounds funny
+```
+
+
+
 ## `Stretch`
 
 Stretches/shrinks audio on the time scale, making it run slower/faster and with lower/higher pitch.
