@@ -48,18 +48,35 @@ Supplying a positive number will increase the volume by the specified amount of 
 
 ## Fade in/out
 
-> Under construction
+The Transforms `FadeIn` and `FadeOut` accept the following arguments:
+* `duration` - the time duration from complete silence to the signal's full amplitude (or the other way round for the case of `FadeOut`). Accepts milliseconds (float) or samples (int) as usual.
+* `curve` - the 'shape' of the fade, determining the exact nature of the shift from silence to full amplitude. Default is `linear`, and see the [Fade Curves](Fade-Curves) page for the complete list and definitions.
+* Other, curve-specific arguments (see above link).
 
+```python
+from gensound import test_wav, WAV, FadeIn, FadeOut
+
+w = WAV(test_wav)[10e3:20e3]*FadeIn(duration=1e3)*FadeOut(duration=2e3)
+w.play()
+```
 
 ## Crossfade
 
-> TODO write documentation, consider renaming to `XFade`. allow choice of curves and further customization.
+Cross-fade is used to seamlessly merge two bits of audio together.
+Since this is a Transform that affects two Signals simultaneously, it uses a unique syntax: `Signal | CrossFade | Signal`.
+This will fade out the first Signal while fading in the second Signal.
+It receives the same arguments as `FadeIn` and `FadeOut`.
+Here, `duration` indicates the total time where both signals overlap.
+Thus, the resulting audio in the example below will only last 15 seconds.
 
 ```python
+from gensound import test_wav, WAV, CrossFade
 w = WAV(test_wav)
-s = w[10e3:20e3] | CrossFade(duration=5e3) | w[20e3:30e3]
+s = w[10e3:20e3] | CrossFade(duration=5e3) | w[20.5e3:30.5e3]
 s.play()
 ```
+
+Note that the default curve for `CrossFade` is `polynomial` with `degree=0.5`, which was chosen since it evens the loudness throughout the fade, though this may change if both Signals are highly correlated.
 
 # Time Dimension
 
