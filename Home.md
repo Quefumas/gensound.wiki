@@ -16,8 +16,8 @@ Also, check out [what's new in 0.4](Version-History).
 * [Filters](Filters)
 * [Effects](Effects)
 * Parametrization
-* [How to create your own Signals](Creating-Signals)
-* [How to create your own Transform](Creating-Transforms)
+* [Creating new Signals](Creating-Signals)
+* [Creating new Transforms](Creating-Transforms)
 * [Using Gensound as a synthesizer](Making-a-Synth)
 * [Technical introduction](Technical-Guide) for developing Gensound itself
 
