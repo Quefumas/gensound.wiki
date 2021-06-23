@@ -81,13 +81,13 @@ If, instead of directly supplying the numerical coefficients for the IIR, you wi
 ```python
 class MyFilter(IIR):
     def __init__(self, cutoff, Q, ...):
-        # use __init__ to store the user-supplied parameters
+        # overload __init__ to store the user-supplied parameters
         self.cutoff = cutoff
         self.Q = Q
         ...
 
     def coefficients(self, sample_rate):
-        # given self.cutoff, etc., and sample_rate, compute two series of coefficients
+        # overload this to compute two series of coefficients, given self.cutoff, etc., and sample_rate
         feedforward = (..., ...)
         feedback = (1, ...)
 
