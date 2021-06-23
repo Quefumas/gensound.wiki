@@ -67,7 +67,7 @@ Also note that since `width` expresses a number of samples, this means that the 
 
 ## `IIR`
 
-> This section and the next are only recommended for users with experience in digital signal processing.
+> The following sections are recommended for users with experience in digital signal processing.
 
 If you are playing around with IIRs, you can use this Transform to specify the exact feedforward and feedback coefficients for the transfer function.
 To do so, call `IIR` with the two arguments:
@@ -94,6 +94,17 @@ class MyFilter(IIR):
         return (feedforward, feedback) # return a tuple of the two series  
 ```
 
+## Visualising frequency response
+> This is still a WIP, expect changes
+
+Subclasses of `IIR` have the method `plot_frequency_response` available. If you have `matplotlib` installed, calling this will show an amplitude vs. frequency (log) graph showing the frequency response of the filter.
+
+For example:
+```python
+from gensound.filters import SimpleLowShelf
+
+SimpleLowShelf(cutoff=1000, gain=3).plot_frequency_response()
+```
 
 ## Learn More
 If you are unfamiliar with the concept of filters, here are some leads to get you going:
