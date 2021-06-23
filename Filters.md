@@ -55,7 +55,52 @@ This makes the higher frequencies louder, giving more 'air', while still preserv
 
 
 
+## `MovingAverage`
+A [Moving Average](https://en.wikipedia.org/wiki/Moving_average) filter, which works by simply averaging each sample with its neighbours.
+This is effectively a kind of low-pass filter.
+
+It receives a single argument `width` (integer), which is the number of samples averaged to yield each resulting sample. For example, if `width=1`, then this will have no effect. If `width=3`, then every sample of audio will be averaged with both of its neighbours.
+
+The larger `width` is, the more apparent the effect. But the larger it is, the more you have to increase it to make a noticeable difference in the resulting effect.
+Also note that since `width` expresses a number of samples, this means that the frequency response of this filter is also sensitive to sample rate chosen. The lower the sample rate, the stronger the effect.
+
+
+## `IIR`
+
+> This section and the next are only recommended for users with experience in digital signal processing.
+
+If you are playing around with IIRs, you can use this Transform to specify the exact feedforward and feedback coefficients for the transfer function.
+To do so, call `IIR` with the two arguments:
+* `feedforward` - expects a list/tuple of real values, which are the coefficients by which samples of the original signal ('x') are multiplied: the first coefficient will multiply `x[n]`, the second `x[n-1]`, etc.
+* `feedback` - expects a list/tuple of real values which are the coefficients of the previously output samples ('y'). For consistency, the first item (often considered redundant) is nevertheless the coefficient of `y[n]`, then followed by `y[n-1]`, etc. `feedback[0]` is typically 1; if not, Gensound will set it to 1 and scale all other feedforward/feedback coefficients by the given value.
+
+
+## Subclassing `IIR` to create new filters
+
+If, instead of directly supplying the numerical coefficients for the IIR, you wish to compute them on the fly from user-specified arguments, it's best to subclass `IIR`, as in the template below:
+```python
+class MyFilter(IIR):
+    def __init__(self, cutoff, Q, ...):
+        # use __init__ to store the user-supplied parameters
+        self.cutoff = cutoff
+        self.Q = Q
+        ...
+
+    def coefficients(self, sample_rate):
+        # given self.cutoff, etc., and sample_rate, compute two series of coefficients
+        feedforward = (..., ...)
+        feedback = (1, ...)
+
+        return (feedforward, feedback) # return a tuple of the two series  
+```
+
+
 ## Learn More
 If you are unfamiliar with the concept of filters, here are some leads to get you going:
 [EQ](https://en.wikipedia.org/wiki/Equalization_(audio)#Filter_types),
 [Frequency Response](https://en.wikipedia.org/wiki/Frequency_response).
+
+
+
+
+
