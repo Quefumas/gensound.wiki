@@ -1,5 +1,21 @@
 This is a collection of Transforms available under `gensound.effects` and which provide various effects, whereas the [Transforms Guide](Transforms-Guide) is dedicated to the most essential Transforms.
 
+
+## `Stretch`
+
+Stretches/shrinks audio on the time scale, making it run slower/faster and with lower/higher pitch.
+Expects to receive exactly one of the following arguments:
+* `rate` - a positive number, indicating the relative rate at which the audio is to be played. For example, a rate of 1 indicates no change in speed, while a rate of 0.5 means the audio will be played twice as slow (and sounding an octave lower).
+* `duration` - a positive number, indicating the desired time span of the resulting audio (integer for number of samples, float for milliseconds, as usual). This allows the user to ensure the audio will fit a given time span regardless of its original duration.
+
+```python
+from gensound import test_wav, WAV
+from gensound.effects import Stretch
+
+w = WAV(test_wav)*Stretch(rate=0.5)
+w.play() # will be played at half speed
+```
+
 ## `Vibrato`
 
 This effect creates periodic pitch shifts in the audio by varying the speed at which it is played.
