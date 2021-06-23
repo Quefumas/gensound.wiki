@@ -1,1 +1,61 @@
-The Transforms below are available under `gensound.filters`.
+[Filters](https://en.wikipedia.org/wiki/Filter_(signal_processing)) are Transforms which modify the frequency content of a Signal.
+The filters below are available under `gensound.filters`. Expect new ones in the future, but also updates and optimizations for the existing ones, as the current implementation tends to be somewhat slow.
+
+
+## `SimpleLPF`
+A simple low-pass filter, receiving the sole argument `cutoff`, representing the cutoff frequency in Hz.
+This filter gradually attenuates frequencies around the cutoff frequency and above it, with the attenuating growing rapidly for the higher frequencies. When carefully applied, this can make audio have a 'rounder' sound, but when overused can make it sound 'muddy' or 'boomy'.
+
+```python
+from gensound import test_wav, WAV
+from gensound.filters import SimpleLPF
+
+w = WAV(test_wav)[10e3:30e3]
+w *= SimpleLPF(1000)
+
+w.play()
+```
+
+In the code snippet above, cutting off frequencies higher than 1kHz makes the music sounds very different. For example, the hi-hat on the drum kit is barely audible anymore.
+
+## `SimpleHPF`
+A simple high-pass filter, also receiving the argument `cutoff`, in Hz.
+Here the cutoff frequency represents more or less the value for which _lower_ frequencies should be attenuated (as opposed to the LPF, which attenuates frequencies higher than the cutoff frequency).
+
+```python
+from gensound import test_wav, WAV
+from gensound.filters import SimpleHPF
+
+w = WAV(test_wav)[10e3:30e3]
+w *= SimpleHPF(1000)
+
+w.play()
+```
+
+In the code above, cutting off frequencies below 1kHz makes the sound 'airy', and makes the kick drum barely audible.
+
+
+## `SimpleLowShelf` and `SimpleHighShelf`
+
+Shelving filters are filters which uniformly raise/lower frequencies past a certain point (like a shelf), as opposed to low/high-pass filters, which try to remove some frequency ranges entirely. A low shelf typically increases the gain for frequencies below a given cutoff frequency by a certain amount, and a high shelf increases the gain for frequencies _above_ the cutoff frequency.
+
+Both these Transforms receive the same arguments:
+* `cutoff` - cutoff frequency in Hz.
+* `gain` - gain applied to the 'shelf' amplitude, i.e., the factor by which the amplitudes in the relevant frequency bands will be multiplied. Note that this is not expressed in dBs, thus, a value of 1 will have no effect at all, larger values will make the shelf louder.
+
+```python
+from gensound.filters import SimpleHighShelf
+
+w = WAV(test_wav)[10e3:30e3]
+
+(w*SimpleHighShelf(1000, gain=4)).play()
+```
+
+This makes the higher frequencies louder, giving more 'air', while still preserving bass drum.
+
+
+
+## Learn More
+If you are unfamiliar with the concept of filters, here are some leads to get you going:
+[EQ](https://en.wikipedia.org/wiki/Equalization_(audio)#Filter_types),
+[Frequency Response](https://en.wikipedia.org/wiki/Frequency_response).
