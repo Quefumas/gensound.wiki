@@ -7,6 +7,7 @@
 ### Specialized topics:
 * [Melodic Shorthand Notation](Melodic-Shorthand-Notation) - how to type melodies into Gensound
 * [Handling channels and panning](Channels-and-panning)
+* [Filters](Filters)
 * [Effects](Effects)
 * Parametrization
 * [How to create your own Signals](Creating-Signals)
