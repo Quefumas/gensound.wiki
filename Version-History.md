@@ -28,3 +28,5 @@ For developers:
 * Optional support for filters available from `SciPy` (if installed)
 * Add various control tokens to the melodic shorthand notation.
 * Rudimentary visualization features, pending on `matplotlib` being installed.
+
+[More plans for later versions](Future).
