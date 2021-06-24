@@ -14,7 +14,7 @@
 * [Phase/duration inference](inference)
 * `Curve*Signal` for changing amplitude
 * File format support
-* Actually useful [filters](filters)
+* More [filters](filters)
 * Expand [shorthand pitch notation](Frequency-Shorthand-Notation) to support chords and/or melodies
 * Make `Curve` more robust
 * Check up on what happens when transforms extend affected signals, especially in conjunction with assignment to slice
