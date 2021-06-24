@@ -6,9 +6,9 @@ This is a growing collection of miscellaneous code snippets that were made for f
 
 ## Detuned chord progression
 ```python
-from gensound import Sine, mix, Reverse, Fade
+from gensound import Sine, mix, Reverse, FadeIn, FadeOut
 
-fades = Fade(duration=0.01e3)*Fade(is_in=False, duration=0.01e3)
+fades = FadeIn(0.01e3)*FadeOut(0.01e3)
 step = 2e3
 
 s = mix([Sine(f, step)*fades for f in ("G", "C5", "Eb5")])
