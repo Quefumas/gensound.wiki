@@ -8,7 +8,7 @@
 * Audio analysis and visualisation options.
 
 ### More specific future features/fixes:
-* [Fades](fades)
+* More fade curves
 * [Improved playback interface](playback_issues)
 * Merge `Signal` and `Curve`
 * [Phase/duration inference](inference)
