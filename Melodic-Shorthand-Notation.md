@@ -79,13 +79,23 @@ chorale.play() # can you spot the parallel octaves?
 ```
 
 
+## Control Tokens
+
+Except for typing notes, the melodic syntax also accepts additional tokens,
+which are also delineated by whitespace:
+* `|` - barline. This has no effect, but it does not throw an error, and is useful to visually organise longer melodies.
+
+* `@mute` - converts all following notes into rests of equivalent duration, until an `@unmute` token appears.
+
+* `@unmute` - reverts to the usual state of interpreting pitches as notes.
+
+* `@transpose:<float>` - transposes all following notes by the given amount, in semitones.
+
+* `@beat_pattern:<float>,...,<float>` - this token creates a rhythmic loop and accepts a variable-length list of floating-point numbers which cannot contain spaces. From this point onwards, all notes will receive duration values from this list via rotation. This token loses effect once a note token specifies a duration.
+
 
 ***
 
 > TODO repeat feature using `.` (why do we need it actually? due to phase inference the two signals will merge. or maybe you can use it to save specifying durations?)
 
 > TODO maybe use `-` for rests?
-
-> TODO consider allowing `|` as a token which will be ignored by the parses but could help partitioning the melody when typing it in
-
-> TODO consider expanding using mods, e.g. `@transpose:-3` will transpose everything a minor third etc., there are many interesting ideas.
