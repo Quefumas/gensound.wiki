@@ -11,10 +11,10 @@ Also, check out [what's new in 0.4](Version-History).
 * [Transforms Guide](Transforms-Guide)
 
 ### Specialized topics:
-* [Melodic Shorthand Notation](Melodic-Shorthand-Notation) - how to type melodies into Gensound
 * [Handling channels and panning](Channels-and-panning)
 * [Filters](Filters)
 * [Effects](Effects)
+* [Melodic Shorthand Notation](Melodic-Shorthand-Notation) - typing melodies into Gensound
 * Parametrization
 * [Creating new Signals](Creating-Signals)
 * [Creating new Transforms](Creating-Transforms)
