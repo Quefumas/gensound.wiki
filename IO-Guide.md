@@ -1,7 +1,12 @@
-Here we summarize Gensound's input and output interfaces.
-The functions `play()` and `export()` below are the most computation-intensive functions in Gensound.
-This is since Gensound does not evaluate Signal instances immediately, but rather postpones all computation to the moment it is actually needed. 
-To force premature evaluation, refer to the [`Raw`](Signals-Guide#raw) class.
+There are three main I/O operations, which are further described in the sections below:
+* `Signal.play()` - playback to speakers.
+* `Signal.export(filename)` - export to file.
+* `WAV(filename)` - load Signal from audio file.
+
+The supported file formats for exporting and loading, as well as the actual device used for playback, depend on which libraries and software are available to the user. To see which options are supported, skip to the end of the page.
+
+
+> Gensound uses lazy evaluation, meaning that `Signal` objects are not actually computed until required for playback or file export. This means that mixing, concatenating and applying Transforms is very fast, but calling `play` and `export` could take time, as they recompute the entire Signal tree. If you wish to use both on the same Signal object, it is advisable to call `Signal.realise(sample_rate)`, and save the returned `Audio` object, which supports both this operations with the same interface.
 
 ## Signal Playback
 For playback, use the method `Signal.play()`. It has the following interface:
@@ -24,7 +29,6 @@ Use `Signal.export(filename)`. After the `filename` argument, the user may also 
 As of 0.4, Gensound supports exporting to WAV/AIFF/AIFC files.
 
 > Gensound signals are theoretical constructs that have no knowledge of the sample rate and byte width they are intended to have. Depending on whether we specify durations as milliseconds or number of samples, we may get very different results when exporting.
-
 
 ## Signal to samples
 Sometimes we wish to evaluate the Signal without passing it to playback or saving as a file. One such case is to pass the data to another module.
@@ -71,3 +75,37 @@ WAV(test_wav).resample(32000).export("new_file.wav", sample_rate=32000)
 
 > `resample` is a method of Raw, inherited by WAV. Note that it is not a Transform, for good reasons.
 If you thought about using it to stretch the audio while altering the pitch, you are probably looking for the Stretch transform, which works very much the same.
+
+
+
+
+# Hardware support and file formats
+
+## Support status
+Running `IO.status()` (with `IO` available at `gensound.io`) will print to console the current system's support for playback and file read/write.
+Supplying the argument `True` will also print out alternative options which are available for each operation.
+
+For playback, Gensound knows how to interact with the following alternatives:
+* `pygame` (available [here](pygame.org/))
+* `simpleaudio` (available [here](https://github.com/hamiltron/py-simple-audio))
+* `playsound` (available [here](https://github.com/TaylorSMarks/playsound))
+* `os` - this one is always available, and involves exporting to a temporary file and playing with the system's default player.
+
+Gensound will try to pass any additional keyword arguments from `play()` to the appropriate function on the hardware end.
+For instance, when using `pygame`, it will accept the additional keyword argument `loops`, as specified in the PyGame documentation. In addition, it will also return a `pygame.mixer.Sound` object, which can be stopped.
+
+## File formats
+
+For both reading and writing, Gensound relies on Python's builtin support for `*.wave, *.wav` and `*.aiff, *.aifc, *.aif` files.
+
+TODO
+
+
+
+
+
+
+
+
+
+
