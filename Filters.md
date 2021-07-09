@@ -1,8 +1,9 @@
 [Filters](https://en.wikipedia.org/wiki/Filter_(signal_processing)) are Transforms which modify the frequency content of a Signal.
-The filters below are available under `gensound.filters`. Expect new ones in the future, but also updates and optimizations for the existing ones, as the current implementation tends to be somewhat slow.
+The filters below are available under `gensound.filters`.
+Some of these filters rely on `scipy`, and the ones that don't will run faster when it's available as well.
 
 
-## `SimpleLPF`
+## `SimpleLPF(cutoff)`
 A simple low-pass filter, receiving the sole argument `cutoff`, representing the cutoff frequency in Hz.
 This filter gradually attenuates frequencies around the cutoff frequency and above it, with the attenuating growing rapidly for the higher frequencies. When carefully applied, this can make audio have a 'rounder' sound, but when overused can make it sound 'muddy' or 'boomy'.
 
@@ -18,7 +19,7 @@ w.play()
 
 In the code snippet above, cutting off frequencies higher than 1kHz makes the music sounds very different. For example, the hi-hat on the drum kit is barely audible anymore.
 
-## `SimpleHPF`
+## `SimpleHPF(cutoff)`
 A simple high-pass filter, also receiving the argument `cutoff`, in Hz.
 Here the cutoff frequency represents more or less the value for which _lower_ frequencies should be attenuated (as opposed to the LPF, which attenuates frequencies higher than the cutoff frequency).
 
@@ -35,13 +36,14 @@ w.play()
 In the code above, cutting off frequencies below 1kHz makes the sound 'airy', and makes the kick drum barely audible.
 
 
-## `SimpleLowShelf` and `SimpleHighShelf`
+## `SimpleLowShelf(cutoff, gain, dB)` and `SimpleHighShelf(cutoff, gain, dB)`
 
 Shelving filters are filters which uniformly raise/lower frequencies past a certain point (like a shelf), as opposed to low/high-pass filters, which try to remove some frequency ranges entirely. A low shelf typically increases the gain for frequencies below a given cutoff frequency by a certain amount, and a high shelf increases the gain for frequencies _above_ the cutoff frequency.
 
 Both these Transforms receive the same arguments:
 * `cutoff` - cutoff frequency in Hz.
-* `gain` - gain applied to the 'shelf' amplitude, i.e., the factor by which the amplitudes in the relevant frequency bands will be multiplied. Note that this is not expressed in dBs, thus, a value of 1 will have no effect at all, larger values will make the shelf louder.
+* `gain` - gain applied to the 'shelf' amplitude, i.e., the factor by which the amplitudes in the relevant frequency bands will be multiplied. Positive values less than 1 will make the shelf softer, while values larger than 1 will make it louder. Exactly one of this or the `dB` argument must be specified.
+* `dB` - gain applied, in dBs. Negative values make the shelf softer, positive values make it louder. Exactly one of this or the `gain` argument must be specified.
 
 ```python
 from gensound.filters import SimpleHighShelf
@@ -54,8 +56,32 @@ w = WAV(test_wav)[10e3:30e3]
 This makes the higher frequencies louder, giving more 'air', while still preserving bass drum.
 
 
+## `SimpleBandPass(lower, upper)` and `SimpleBandStop(lower, upper)`
 
-## `MovingAverage`
+Both these filters have an upper and a lower cutoff frequency.
+A bandpass filters removes all frequencies outside this range (that is, below the lower cutoff frequency and above the upper one),
+while a bandstop filter removes all frequencies within the range.
+
+Both Transforms receive the following argument:
+* `lower` - the lower cutoff frequency, in Hz.
+* `upper` - the upper cutoff frequency, in Hz.
+
+
+
+## `SimpleNotch(lower, upper, gain, dB)`
+
+While bandpass and bandstop filters entirely remove all frequencies within or outside a certain range,
+a notch filter enables to increase or decrease the level of the frequencies within the range, without removing anything entirely.
+
+This Transform receives the following arguments:
+* `lower` - lower cutoff frequency (start of the affected range).
+* `upper` - upper cutoff frequency (end of the affected range).
+* `gain` - the gain to be applied to the frequencies in the specified range. Must specify either this or `dB`.
+* `dB` - the gain to be applied, in decibels. Must specify either this or `gain`.
+
+
+
+## `MovingAverage(width)`
 A [Moving Average](https://en.wikipedia.org/wiki/Moving_average) filter, which works by simply averaging each sample with its neighbours.
 This is effectively a kind of low-pass filter.
 
@@ -65,7 +91,32 @@ The larger `width` is, the more apparent the effect. But the larger it is, the m
 Also note that since `width` expresses a number of samples, this means that the frequency response of this filter is also sensitive to sample rate chosen. The lower the sample rate, the stronger the effect.
 
 
-## `IIR`
+
+
+
+
+
+## `ButterworthLowPass(cutoff, order)` and `ButterworthHighPass(cutoff, order)`
+_(Requires SciPy)_
+
+* `cutoff` - the cutoff frequency.
+* `order` - the order of the filter (integer, 1 or more). Higher orders will result in sharper reduction of frequency above/below the cutoff.
+
+
+## `ButterworthBandPass(lower, upper, order)` and `ButterworthBandStop(lower, upper, order)`
+_(Requires SciPy)_
+
+* `lower` - lower cutoff frequency.
+* `upper` - upper cutoff freequency.
+* `order` - the order of the filter (integer, 1 or more). Higher orders will result in sharper reduction of frequency outside/inside the specified range.
+
+
+
+
+
+
+
+## `IIR(feedforward, feedbackward)`
 
 > The following sections are recommended for users with experience in digital signal processing.
 
