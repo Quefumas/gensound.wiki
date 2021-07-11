@@ -13,6 +13,7 @@ Also, if you're interested in the plans for the next version, skip to the bottom
 * Faster implementation of filters, and even faster if Scipy is installed.
 * New filters available via Scipy: `ButterworthLowPass`, `ButterworthHighPass`, `ButterworthBandPass`, `ButterworthBandStop`.
 * Introduced 'control tokens' to the [Melodic Shorthand Notation](Melodic-Shorthand-Notation#control-tokens) syntax.
+* `Audio.plot()` function for visualisation waveforms.
 
 ## New in 0.4
 
@@ -29,13 +30,8 @@ Also, if you're interested in the plans for the next version, skip to the bottom
 For developers:
 * `Audio` instances can indexed directly - instead of modifying the `Audio.audio[..., ...]` property when overloading `Transform.realise`, it's now possible to use the shorter syntax `Audio[..., ...]`, which will delegate the indexing to the `Audio.audio` object. More importantly, this indexing supports reading samples in non-integer positions, which are interpolated automatically, making some effects (e.g. `Vibrato`) much easier to implement.
 
-## Plans for 0.5
-* Some more fade curves
-* Making `simpleaudio` a 'soft' requirement.
-* Support for playback using `PyGame`, if installed.
-* Band-pass/band-stop/notch filters.
-* Optional support for filters available from `SciPy` (if installed)
-* Add various control tokens to the melodic shorthand notation.
-* Rudimentary visualization features, pending on `matplotlib` being installed.
+## Plans for 0.6
+* Filling holes in the documentation.
+* Anything you want in particular? Let me know in the discussions page.
 
 [More plans for later versions](Future).
