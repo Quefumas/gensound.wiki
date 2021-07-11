@@ -1,7 +1,7 @@
 There are three main I/O operations, which are further described in the sections below:
 * `Signal.play()` - playback to speakers.
 * `Signal.export(filename)` - export to file.
-* `WAV(filename)` - load Signal from audio file.
+* `WAV(filename)` - load Signal from audio file (Wave and AIFF always supported; for other formats, see below).
 
 The supported file formats for exporting and loading, as well as the actual device used for playback, depend on which libraries and software are available to the user. To see which options are supported, skip to the end of the page.
 
