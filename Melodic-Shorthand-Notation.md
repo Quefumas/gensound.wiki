@@ -89,6 +89,10 @@ which are also delineated by whitespace:
 
 * `@unmute` - reverts to the usual state of interpreting pitches as notes.
 
+* `@cents_off` - ignores the 'cent' part of all following note tokens. This is useful for easy comparison of alternative tunings (for example, it can be used to easily convert the chorale example above to equal temperament).
+
+* `@cents_on` - cancels `@cents_off`, going back to normal.
+
 * `@transpose:<float>` - transposes all following notes by the given amount, in semitones.
 
 * `@beat_pattern:<float>,...,<float>` - this token creates a rhythmic loop and accepts a variable-length list of floating-point numbers which cannot contain spaces. From this point onwards, all notes will receive duration values from this list via rotation. This token loses effect once a note token specifies a duration.
