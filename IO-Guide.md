@@ -6,7 +6,7 @@ There are three main I/O operations, which are further described in the sections
 The supported file formats for exporting and loading, as well as the actual device used for playback, depend on which libraries and software are available to the user. To see which options are supported, skip to the end of the page.
 
 
-> Gensound uses lazy evaluation, meaning that `Signal` objects are not actually computed until required for playback or file export. This means that mixing, concatenating and applying Transforms is very fast, but calling `play` and `export` could take time, as they recompute the entire Signal tree. If you wish to use both on the same Signal object, it is advisable to call `Signal.realise(sample_rate)`, and save the returned `Audio` object, which supports both this operations with the same interface.
+> Gensound uses lazy evaluation, meaning that `Signal` objects are not actually computed until required for playback or file export. This means that mixing, concatenating and applying Transforms is very fast, but calling `play` and `export` could take time, as they recompute the entire Signal tree. If you wish to use both on the same Signal object, it is advisable to call `Signal.realise(sample_rate)`, and save the returned `Audio` object, which supports both operations with the same interface.
 
 ## Signal Playback
 For playback, use the method `Signal.play()`. It has the following interface:
@@ -97,8 +97,8 @@ For instance, when using `pygame`, it will accept the additional keyword argumen
 ## File formats
 
 For both reading and writing, Gensound relies on Python's builtin support for `*.wave, *.wav` and `*.aiff, *.aifc, *.aif` files.
+In addition, Gensound automatically detects if [FFMPEG](https://ffmpeg.org/) is installed (make sure it appears in the `PATH` environment variable), and if so, read/write capabilities are available for pretty much any format supported by FFMPEG.
 
-TODO
 
 
 
