@@ -14,6 +14,7 @@ Also, check out [what's new in 0.4](Version-History).
 * [Handling channels and panning](Channels-and-panning)
 * [Filters](Filters)
 * [Effects](Effects)
+* [Visualisation](Visualisation)
 * [Melodic Shorthand Notation](Melodic-Shorthand-Notation) - typing melodies into Gensound
 * Parametrization
 * [Creating new Signals](Creating-Signals)
