@@ -5,6 +5,15 @@ I try to maintain backward compatibility for the most part, but it's not always 
 Non-minor behaviour changes and incompatibilities will be indicated, so updating your code should be relatively hassle-free as possible.
 Also, if you're interested in the plans for the next version, skip to the bottom.
 
+## New in 0.5
+
+* No outside libraries strictly required for playback; can either use system default player, or any of PyGame, simpleaudio or playsound, if installed (Gensound detects automatically; see [I/O Guide](IO-Guide)).
+* Can read/export files of any format, provided that FFMPEG is installed (See I/O Guide).
+* New [filters](Filters): `SimpleBandPass`, `SimpleBandStop`, `SimpleNotch`
+* Faster implementation of filters, and even faster if Scipy is installed.
+* New filters available via Scipy: `ButterworthLowPass`, `ButterworthHighPass`, `ButterworthBandPass`, `ButterworthBandStop`.
+* Introduced 'control tokens' to the [Melodic Shorthand Notation](Melodic-Shorthand-Notation#control-tokens) syntax.
+
 ## New in 0.4
 
 * Our first 'official' filters now available under `gensound.filters`, plus visualization of frequency response (pending on `matplotlib`). Check out the [filters](Filters) page for more.
