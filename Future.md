@@ -10,6 +10,7 @@
 
 ### More specific future features/fixes:
 * More fade curves
+* Expose `Signal.from_ndarray` method or something similar to give more options for easy Signal creation
 * [Improved playback interface](playback_issues)
 * Merge `Signal` and `Curve`
 * [Phase/duration inference](inference)
