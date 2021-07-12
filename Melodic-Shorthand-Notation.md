@@ -57,9 +57,9 @@ Chord 3rds have been altered to somewhat resemble just intonation.
 Due to the rhythmic pattern of alternating half and quarter notes, almost every note required explicit indication of duration.
 
 ```python
-from gensound import Sine, Pan
+from gensound import Sine, Triangle, Square, Pan
 
-sig = Sine # Triangle? Square?
+sig = Triangle # Sine? Square?
 
 beat = 0.5e3 # 120 bpm
 fermata = 0.1 # make fermatas in the melody slightly longer
