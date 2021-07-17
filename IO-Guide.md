@@ -89,6 +89,7 @@ For playback, Gensound knows how to interact with the following alternatives:
 * `pygame` (available [here](pygame.org/))
 * `simpleaudio` (available [here](https://github.com/hamiltron/py-simple-audio))
 * `playsound` (available [here](https://github.com/TaylorSMarks/playsound))
+* `winsound` (_0.5.1_) - always available on Windows systems, relies on export to temporary file, but does not open external player (like `os` does).
 * `os` - this one is always available, and involves exporting to a temporary file and playing with the system's default player.
 
 Gensound will try to pass any additional keyword arguments from `play()` to the appropriate function on the hardware end.
