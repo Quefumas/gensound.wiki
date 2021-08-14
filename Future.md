@@ -31,3 +31,4 @@
 * Pitch-preserving stretch
 * config reference pitch (to be other than 440Hz)
 * wavetables
+* Trim/detect silence? should this be done at the audio or signal level?
