@@ -35,6 +35,8 @@ For developers:
 * Parametric Stretch
 * Clean approach to [Issue 13](https://github.com/Quefumas/gensound/issues/13)
 * Reconsider behaviour of Raw audio when using different sample rate
+* Expose shorthand melodic notation to user
+* Keep doing awesome Oscillator experiments in preparation for the release
 * Anything you want in particular? Let me know in the discussions page.
 
 [More plans for later versions](Future).
