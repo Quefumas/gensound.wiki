@@ -15,7 +15,6 @@
 * Merge `Signal` and `Curve`
 * [Phase/duration inference](inference)
 * `Curve*Signal` for changing amplitude
-* File format support
 * More [filters](filters)
 * Expand [shorthand pitch notation](Frequency-Shorthand-Notation) to support chords and/or melodies
 * Make `Curve` more robust
@@ -33,3 +32,4 @@
 * wavetables
 * Trim/detect silence? should this be done at the audio or signal level?
 * FFMPlay?
+* Export to surround sound
