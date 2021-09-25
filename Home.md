@@ -16,7 +16,7 @@ Also, check out [what's new in 0.5](Version-History).
 * [Effects](Effects)
 * [Visualisation](Visualisation)
 * [Melodic Shorthand Notation](Melodic-Shorthand-Notation) - typing melodies into Gensound
-* Parametrization
+* [Automation](Automation)
 * [Creating new Signals](Creating-Signals)
 * [Creating new Transforms](Creating-Transforms)
 * [Using Gensound as a synthesizer](Making-a-Synth)
