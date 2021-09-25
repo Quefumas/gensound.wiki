@@ -145,4 +145,36 @@ t = s[0]*Pan(curveL) + s[1]*Pan(curveR)
 
 ## Fun with portamento
 
+Here is a longer example, involving three separate oscillators traveling up and down, sometimes forming chords.
+<!--
+```
+A------------Bb--------G---Gb~~~
+F#-----F-----------E---B---Bb~~~
+C#--D--------------C---A---Eb~~~
+```
+-->
 
+```python
+from gensound import Triangle, Pan, midC
+from gensound.curve import Line, SineCurve, Constant, Logistic
+
+sig = Triangle
+
+# define the pitch curves for 3 voices (midC(x) means the frequency of the pitch x semitones above middle C)
+v1 = Constant(midC(9), 2e3) | Line(midC(9), midC(10), 1e3) \
+   | Constant(midC(10), 2e3) | Logistic(midC(10), midC(7), 1.5e3) \
+   | Logistic(midC(7), midC(6), 2e3) | Constant(midC(6), 2e3)
+
+v2 = Logistic(midC(6), midC(5), 2e3) | Constant(midC(5), 1e3) \
+   | Logistic(midC(5), midC(4), 2e3) | Line(midC(4), midC(11), 1.5e3) \
+   | Line(midC(11), midC(10), 2e3) | Constant(midC(10), 2e3)
+
+v3 = Logistic(midC(1), midC(2), 2e3) | Constant(midC(2), 1e3) \
+   | Line(midC(2), midC(0), 2e3) | Line(midC(0), midC(-3), 1.5e3) \
+   | Line(midC(-3), midC(3), 2e3) | Constant(midC(3), 2e3)
+
+# create a 3-voice stereo image
+track = sig(v3)*Pan(0) + sig(v1)*Pan(-75) + sig(v2)*Pan(75)
+
+track.play()
+```
