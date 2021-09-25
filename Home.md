@@ -20,6 +20,7 @@ Also, check out [what's new in 0.5](Version-History).
 * [Creating new Signals](Creating-Signals)
 * [Creating new Transforms](Creating-Transforms)
 * [Using Gensound as a synthesizer](Making-a-Synth)
+* [Custom panning schemes](Custom-Panning), to design audio for unconventional arrays of speakers (TODO)
 * [Technical introduction](Technical-Guide) for developing Gensound itself
 
 
