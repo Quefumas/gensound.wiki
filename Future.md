@@ -33,3 +33,4 @@
 * Trim/detect silence? should this be done at the audio or signal level?
 * FFMPlay?
 * Export to surround sound
+* Interface with other existing libraries
