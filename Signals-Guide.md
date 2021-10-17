@@ -43,9 +43,10 @@ This is more of a helper class, which can be used for incremental realisation of
 
 * `Silence(duration)` - an empty Signal with the specified duration. However, if you wish to append silence to an existing signal, the preferred way is using the syntax `Signal | number`, which appends silence of duration `number` (in ints or floats, as usual). This can also be used in the opposite order to add silence to the beginning. Yet another way is to use the `Extend` transform.
 
+* `WhiteNoise(duration)` - generates white noise with the desired duration. Currently this is implemented as generating a suitable number of floating-point samples in the range of `[-1,1]`.
 
 # TODO
-> `WhiteNoise, Step`
+> `Step`
 
 > Wavetables, pulse
 
