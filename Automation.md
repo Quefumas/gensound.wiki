@@ -11,7 +11,7 @@ Gensound currently offers partial support for automation.
 In future versions, support and documentation will be expanded, and it will also be easier to ensure that new Transforms support automation.
 It is likely that much of what is shown below will change eventually.
 
-Below we see how to define automation patterns using subclasses of `gensound.curves.Curve`, and then we see how to use it with existing signals and transforms, including some examples.
+Below we see how to define automation patterns using subclasses of `gensound.curve.Curve`, and then we see how to use it with existing signals and transforms, including some examples.
 
 ## `Constant(value, duration)`
 
@@ -19,7 +19,7 @@ Use this class to define a parameter that simply stays constant for a certain du
 By itself, this doesn't do anything special; but it is often needed when we want a certain parameter to stay constant for a certain time, as a part of a more complex behavior (see examples at the bottom).
 
 ```python
-from gensound.curves import Constant
+from gensound.curve import Constant
 
 c = Constant(5, 5e3)
 ```
@@ -30,7 +30,7 @@ This defines a parameter that changes linearly from the starting value `begin` t
 For example, this can be used to implement a linear fade (when representing amplitudes), or a linear pitch rise (when representing frequency).
 
 ```python
-from gensound.curves import Line
+from gensound.curve import Line
 
 # this can be used to describe frequency rising from A3 to E4
 # in the span of 3 seconds
@@ -43,7 +43,7 @@ This creates a [logistic](https://en.wikipedia.org/wiki/Logistic_function) curve
 This curve changes less evenly, and produces a different effect than a `Line` with the same arguments.
 
 ```python
-from gensound.curves import Logistic
+from gensound.curve import Logistic
 
 # same as above, but the frequency will rise in a different rate
 freq = Line(220, 330, 3e3)
@@ -55,7 +55,7 @@ This describes a sine function with the given frequency, with amplitudes ranging
 This kind of curve is especially useful to implement AutoSine, moving a certain signal between L/R channels according to a sine pattern.
 
 ```python
-from gensound.curves import SineCurve
+from gensound.curve import SineCurve
 
 # we can use the curve below to shift a signal between the panning
 # of -90 (almost hard L) to 90 (almost hard R),
@@ -72,7 +72,7 @@ To concatenate two or more curves, use the `|` operator, as with Signals.
 
 For example:
 ```python
-from gensound.curves import Logistic, Line, Constant
+from gensound.curve import Logistic, Line, Constant
 
 # we can use this to later create an oscillator going linearly from A3 to E4,
 # pausing, then going back down to A3, but this time with a logistic curve
@@ -95,7 +95,7 @@ Play a triangle wave which rises linearly from A3 to E4, pauses for a moment,
 the descends with a logistic curve:
 ```python
 from gensound.signals import Triangle
-from gensound.curves import Logistic, Line, Constant
+from gensound.curve import Logistic, Line, Constant
 
 freq = Line(220, 330, 1e3) | Constant(330, 1e3) | Logistic(330, 220, 1e3)
 s = Triangle(freq, 4e3)
