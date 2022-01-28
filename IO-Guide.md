@@ -95,6 +95,12 @@ For playback, Gensound knows how to interact with the following alternatives:
 Gensound will try to pass any additional keyword arguments from `play()` to the appropriate function on the hardware end.
 For instance, when using `pygame`, it will accept the additional keyword argument `loops`, as specified in the PyGame documentation. In addition, it will also return a `pygame.mixer.Sound` object, which can be stopped.
 
+## Changing I/O interfaces
+When several options are available for some I/O operation (as can be seen with `IO.status(True)`), it is possible to tell Gensound to use a particular one, rather than letting it make its own mind. Use `IO.set_io(action, interface_name, format=None)`:
+* `action` should be one of `play`, `load` or `export`, and indicates which operation should use the specified interface.
+* `interface_name` is the name of the interface (i.e. `pygame`, `playsound`) to be used for this operation, exactly as appears in the output of `IO.status(True)`.
+* `format` (optional) is relevant only when `action` is `load` or `export`, and indicates for which file formats this interface should be used. This defaults to `*`, meaning all formats.
+
 ## File formats
 
 For both reading and writing, Gensound relies on Python's builtin support for `*.wave, *.wav` and `*.aiff, *.aifc, *.aif` files.
