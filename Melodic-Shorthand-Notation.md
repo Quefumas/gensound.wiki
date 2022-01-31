@@ -24,7 +24,7 @@ Alternatively, you may also specify pitches simply by typing in the frequency as
 ```python
 Sine("220.0", 1e3) # A3
 ```
-By itself this is no different than passing an int or float directly, however, this notation can be combined with the features shown below, allowing for melodies specified by frequencies (or any mixture of frequencies and pitch names).
+By itself this is no different than passing an int or float directly, however, this enables using frequencies rather than pitch names (or any combination thereof) when using the features shown below, allowing for more flexibility for inputting melodies.
 
 ## A note sequence
 To notate a melody, separate the individual pitches with whitespace:
