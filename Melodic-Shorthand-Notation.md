@@ -5,6 +5,7 @@ This is much easier than manually creating a new signal for each combination of 
 and with some musical training this becomes an extremely efficient way to input melodies.
 
 ## A single note
+A pitch can be specified as a string:
 ```python
 Sine("A", 1e3) # plays middle A (A4, 440 Hz) for 1 second
 
@@ -18,6 +19,12 @@ The syntax for a single pitch is:
 [Pitch name][sharps/flats][octave (default 4)][+- cents]
 ```
 All but the pitch name is optional.
+
+Alternatively, you may also specify pitches simply by typing in the frequency as a string:
+```python
+Sine("220.0", 1e3) # A3
+```
+By itself this is no different than passing an int or float directly, however, this notation can be combined with the features shown below, allowing for melodies specified by frequencies (or any mixture of frequencies and pitch names).
 
 ## A note sequence
 To notate a melody, separate the individual pitches with whitespace:
